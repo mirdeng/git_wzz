@@ -1,0 +1,32 @@
+services:
+  cloudbox:
+    build: .
+    image: cloudbox:latest
+    container_name: cloudbox
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3000:3000' # 只监听本机，由 Nginx 反代对外
+    env_file:
+      - .env
+    environment:
+      # 数据目录固定为容器内 /app/data，并由下面的卷持久化
+      DATA_DIR: ./data
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'

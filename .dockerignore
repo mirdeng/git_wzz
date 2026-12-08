@@ -1,0 +1,14 @@
+node_modules
+dist
+data
+data-test
+qa
+.qa
+.git
+.env
+.env.local
+*.log
+*.md
+!README.md
+.vscode
+.idea

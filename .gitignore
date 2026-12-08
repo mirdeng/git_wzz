@@ -5,3 +5,7 @@ data
 .env.local
 *.log
 .DS_Store
+
+# WorkBuddy 内部文件，不属于项目代码，不应入库
+.workbuddy/
+*.genie

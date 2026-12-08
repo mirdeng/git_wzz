@@ -309,7 +309,7 @@ systemctl reload nginx
 抓紧确认这三个参数在文件里（丢了任何一个，3GB 文件就传不完）：
 
 ```bash
-grep -E 'client_max_body_size|proxy_request_buffering|proxy_read_timeout' /etc/nginx/conf.d/cloudbox.conf
+grep -E '^[^#]*client_max_body_size|^[^#]*proxy_request_buffering|^[^#]*proxy_read_timeout' /etc/nginx/conf.d/cloudbox.conf
 ```
 
 应输出：

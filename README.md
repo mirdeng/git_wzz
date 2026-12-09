@@ -60,7 +60,7 @@
 │   └── routes/
 │       ├── auth.js      # 注册登录、改密、验证码、扫码
 │       └── files.js     # 上传、合并、下载、配额、广场
-├── deploy/              # Nginx / systemd 示例 + check.sh 上线自检脚本
+├── deploy/              # Nginx / systemd 示例 + check.sh 上线自检 + verify-env.sh 配置校验
 ├── DEPLOY.md            # 一步步部署手册（装 Docker → 签证书 → 自检 → 备份）
 ├── Dockerfile
 ├── docker-compose.yml
